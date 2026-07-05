@@ -1,0 +1,257 @@
+/* HelpMate chat widget. Selettori namespaced con .lh-. */
+
+:root {
+    --lh-accent: var(--bs-primary, #185fa5);
+}
+
+.lh-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: var(--lh-accent);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 1050;
+}
+
+.lh-fab:hover {
+    background: color-mix(in srgb, var(--lh-accent) 85%, black);
+}
+
+.lh-fab-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.lh-blink {
+    animation: lh-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes lh-blink {
+    0%, 100% { box-shadow: 0 4px 12px color-mix(in srgb, var(--lh-accent) 30%, transparent); }
+    50%      { box-shadow: 0 0 0 8px color-mix(in srgb, var(--lh-accent) 18%, transparent); }
+}
+
+.lh-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 88px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    height: 460px;
+    max-height: calc(100vh - 120px);
+    background: #ffffff;
+    border: 0.5px solid #d3d1c7;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1050;
+}
+
+.lh-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--lh-accent);
+    color: #ffffff;
+}
+
+.lh-title {
+    font-weight: 500;
+}
+
+.lh-close {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.lh-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f7f6f2;
+}
+
+.lh-msg {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.lh-msg-bot {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 0.5px solid #e1e0d8;
+    color: #2c2c2a;
+}
+
+.lh-msg-user {
+    align-self: flex-end;
+    background: color-mix(in srgb, var(--lh-accent) 12%, white);
+    color: color-mix(in srgb, var(--lh-accent) 80%, black);
+}
+
+.lh-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-top: 0.5px solid #e1e0d8;
+    background: #ffffff;
+}
+
+.lh-input {
+    flex: 1;
+    resize: none;
+    border: 0.5px solid #d3d1c7;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 14px;
+    max-height: 90px;
+}
+
+.lh-counter {
+    font-size: 11px;
+    color: #888780;
+    min-width: 28px;
+    text-align: right;
+}
+
+.lh-send {
+    background: var(--lh-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lh-send:hover {
+    background: color-mix(in srgb, var(--lh-accent) 85%, black);
+}
+
+.lh-send:disabled {
+    background: #b4b2a9;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lh-blink { animation: none; }
+}
+
+.lh-typing {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.lh-note {
+    font-size: 11px;
+    color: #5f5e5a;
+    background: #f1efe8;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+}
+
+
+.lh-msg a {
+    color: var(--lh-accent);
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.lh-msg code {
+    background: #f1efe8;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 0.9em;
+}
+
+.lh-msg-bot strong {
+    font-weight: 600;
+}
+
+.lh-header .lh-title {
+    flex: 1;
+}
+
+.lh-esc {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.lh-esc:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.lh-consent {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.lh-consent-yes {
+    background: var(--lh-accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lh-consent-no {
+    background: none;
+    border: 0.5px solid #d3d1c7;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #5f5e5a;
+}
+
+/* Dashboard: se il grafico e' piu' largo della card, scorre in orizzontale. */
+.local-helpmate-dashboard .card-body {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+.local-helpmate-dashboard .chart-area {
+    min-width: 480px;
+}
